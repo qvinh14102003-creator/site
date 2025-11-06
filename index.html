@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tính Điểm Thi THPT Quốc Gia 2024</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .section {
+            margin-bottom: 30px;
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 5px solid #667eea;
+        }
+
+        .section h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            display: flex;
+            align-items: center;
+        }
+
+        .section h2::before {
+            content: "📚";
+            margin-right: 10px;
+        }
+
+        .input-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-field {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-field label {
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #333;
+            display: flex;
+            align-items: center;
+        }
+
+        .form-field label .required {
+            color: red;
+            margin-left: 5px;
+        }
+
+        .form-field input {
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .form-field input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .form-field input:invalid {
+            border-color: #ff6b6b;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+            transform: translateY(-2px);
+        }
+
+        .result-section {
+            display: none;
+            margin-top: 30px;
+        }
+
+        .result-box {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        .result-box h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px;
+            background: white;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .result-item span:first-child {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .result-item span:last-child {
+            color: #667eea;
+            font-weight: 700;
+            font-size: 1.1em;
+        }
+
+        .graduation-status {
+            text-align: center;
+            padding: 30px;
+            border-radius: 15px;
+            font-size: 1.5em;
+            font-weight: 700;
+            margin-top: 20px;
+            animation: fadeIn 0.5s;
+        }
+
+        .status-pass {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+            box-shadow: 0 10px 30px rgba(56, 239, 125, 0.3);
+        }
+
+        .status-fail {
+            background: linear-gradient(135deg, #eb3349 0%, #f45c43 100%);
+            color: white;
+            box-shadow: 0 10px 30px rgba(235, 51, 73, 0.3);
+        }
+
+        .status-pass::before {
+            content: "✅ ";
+        }
+
+        .status-fail::before {
+            content: "❌ ";
+        }
+
+        .combo-results {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .combo-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .combo-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+
+        .combo-card h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .combo-card .score {
+            font-size: 2em;
+            font-weight: 700;
+            color: #764ba2;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .note {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        .note h4 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+
+        .note ul {
+            margin-left: 20px;
+            color: #856404;
+        }
+
+        .note ul li {
+            margin-bottom: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .input-group {
+                grid-template-columns: 1fr;
+            }
+
+            .btn-group {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎓 TÍNH ĐIỂM THI THPT QUỐC GIA 2024</h1>
+            <p>Hệ thống tính điểm và xét tốt nghiệp THPT chính xác</p>
+        </div>
+
+        <div class="content">
+            <!-- Thông tin thí sinh -->
+            <div class="section">
+                <h2>Thông Tin Thí Sinh</h2>
+                <div class="input-group">
+                    <div class="form-field">
+                        <label>Họ và Tên</label>
+                        <input type="text" id="studentName" placeholder="Nhập họ tên">
+                    </div>
+                    <div class="form-field">
+                        <label>Số Báo Danh</label>
+                        <input type="text" id="studentId" placeholder="Nhập số báo danh">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Điểm các môn bắt buộc -->
+            <div class="section">
+                <h2>Môn Thi Bắt Buộc</h2>
+                <div class="input-group">
+                    <div class="form-field">
+                        <label>
+                            Toán <span class="required">*</span>
+                        </label>
+                        <input type="number" id="toan" min="0" max="10" step="0.25" placeholder="0 - 10" required>
+                    </div>
+                    <div class="form-field">
+                        <label>
+                            Ngữ Văn <span class="required">*</span>
+                        </label>
+                        <input type="number" id="van" min="0" max="10" step="0.25" placeholder="0 - 10" required>
+                    </div>
+                    <div class="form-field">
+                        <label>
+                            Ngoại Ngữ <span class="required">*</span>
+                        </label>
+                        <input type="number" id="ngoaiNgu" min="0" max="10" step="0.25" placeholder="0 - 10" required>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Khối tự nhiên -->
+            <div class="section">
+                <h2>Khối Tự Nhiên (Khối A, A1, B)</h2>
+                <div class="input-group">
+                    <div class="form-field">
+                        <label>Vật Lý</label>
+                        <input type="number" id="ly" min="0" max="10" step="0.25" placeholder="0 - 10">
+                    </div>
+                    <div class="form-field">
+                        <label>Hóa Học</label>
+                        <input type="number" id="hoa" min="0" max="10" step="0.25" placeholder="0 - 10">
+                    </div>
+                    <div class="form-field">
+                        <label>Sinh Học</label>
+                        <input type="number" id="sinh" min="0" max="10" step="0.25" placeholder="0 - 10">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Khối xã hội -->
+            <div class="section">
+                <h2>Khối Xã Hội (Khối C, D, D1)</h2>
+                <div class="input-group">
+                    <div class="form-field">
+                        <label>Lịch Sử</label>
+                        <input type="number" id="su" min="0" max="10" step="0.25" placeholder="0 - 10">
+                    </div>
+                    <div class="form-field">
+                        <label>Địa Lý</label>
+                        <input type="number" id="dia" min="0" max="10" step="0.25" placeholder="0 - 10">
+                    </div>
+                    <div class="form-field">
+                        <label>GDCD</label>
+                        <input type="number" id="gdcd" min="0" max="10" step="0.25" placeholder="0 - 10">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nút tính toán -->
+            <div class="btn-group">
+                <button class="btn btn-primary" onclick="tinhDiem()">
+                    🧮 Tính Điểm
+                </button>
+                <button class="btn btn-secondary" onclick="reset()">
+                    🔄 Làm Mới
+                </button>
+            </div>
+
+            <!-- Kết quả -->
+            <div class="result-section" id="resultSection">
+                <!-- Trạng thái tốt nghiệp -->
+                <div id="graduationStatus"></div>
+
+                <!-- Điểm các tổ hợp -->
+                <div class="result-box">
+                    <h3>📊 Điểm Các Tổ Hợp Môn</h3>
+                    <div class="combo-results" id="comboResults"></div>
+                </div>
+
+                <!-- Chi tiết điểm -->
+                <div class="result-box">
+                    <h3>📝 Chi Tiết Điểm Thi</h3>
+                    <div id="detailResults"></div>
+                </div>
+
+                <!-- Ghi chú -->
+                <div class="note">
+                    <h4>📌 Lưu Ý:</h4>
+                    <ul>
+                        <li>Điểm được làm tròn đến 0.25 điểm</li>
+                        <li>Tổ hợp môn chỉ hiển thị khi có đủ điểm các môn trong tổ hợp</li>
+                        <li>Kết quả chỉ mang tính chất tham khảo</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Định nghĩa các tổ hợp môn
+        const combos = {
+            'A00': ['toan', 'ly', 'hoa'],
+            'A01': ['toan', 'ly', 'ngoaiNgu'],
+            'A02': ['toan', 'ly', 'sinh'],
+            'B00': ['toan', 'hoa', 'sinh'],
+            'C00': ['van', 'su', 'dia'],
+            'D01': ['toan', 'van', 'ngoaiNgu'],
+            'D07': ['toan', 'hoa', 'ngoaiNgu'],
+            'D08': ['toan', 'sinh', 'ngoaiNgu'],
+            'D09': ['toan', 'su', 'ngoaiNgu'],
+            'D10': ['toan', 'dia', 'ngoaiNgu']
+        };
+
+        const subjectNames = {
+            'toan': 'Toán',
+            'van': 'Văn',
+            'ngoaiNgu': 'Ngoại Ngữ',
+            'ly': 'Lý',
+            'hoa': 'Hóa',
+            'sinh': 'Sinh',
+            'su': 'Sử',
+            'dia': 'Địa',
+            'gdcd': 'GDCD'
+        };
+
+        function getScore(id) {
+            const value = document.getElementById(id).value;
+            return value === '' ? null : parseFloat(value);
+        }
+
+        function tinhDiem() {
+            // Lấy điểm các môn bắt buộc
+            const toan = getScore('toan');
+            const van = getScore('van');
+            const ngoaiNgu = getScore('ngoaiNgu');
+
+            // Kiểm tra điểm các môn bắt buộc
+            if (toan === null || van === null || ngoaiNgu === null) {
+                alert('⚠️ Vui lòng nhập đầy đủ điểm 3 môn bắt buộc: Toán, Văn, Ngoại Ngữ!');
+                return;
+            }
+
+            // Validate điểm
+            const allScores = [toan, van, ngoaiNgu];
+            const scoreInputs = ['toan', 'van', 'ngoaiNgu', 'ly', 'hoa', 'sinh', 'su', 'dia', 'gdcd'];
+            
+            scoreInputs.forEach(id => {
+                const score = getScore(id);
+                if (score !== null) {
+                    if (score < 0 || score > 10) {
+                        alert(`⚠️ Điểm ${subjectNames[id]} không hợp lệ! Điểm phải từ 0 đến 10.`);
+                        return;
+                    }
+                    allScores.push(score);
+                }
+            });
+
+            // Xét tốt nghiệp
+            const ketQuaTotNghiep = xetTotNghiep(toan, van, ngoaiNgu);
+
+            // Tính điểm các tổ hợp
+            const diemCacToHop = tinhDiemToHop();
+
+            // Hiển thị kết quả
+            hienThiKetQua(ketQuaTotNghiep, diemCacToHop);
+        }
+
+        function xetTotNghiep(toan, van, ngoaiNgu) {
+            const tongDiem = toan + van + ngoaiNgu;
+            const diemTrungBinh = tongDiem / 3;
+            
+            let ketQua = {
+                pass: false,
+                tongDiem: tongDiem,
+                diemTrungBinh: diemTrungBinh.toFixed(2),
+                lyDo: []
+            };
+
+            // Điều kiện 1: Tổng điểm >= 15
+            if (tongDiem < 15) {
+                ketQua.lyDo.push(`Tổng điểm 3 môn (${tongDiem.toFixed(2)}) < 15 điểm`);
+            }
+
+            // Điều kiện 2: Không có môn nào bằng 0
+            if (toan === 0 || van === 0 || ngoaiNgu === 0) {
+                ketQua.lyDo.push('Có môn bị điểm 0');
+            }
+
+            // Điều kiện 3: Không quá 1 môn dưới 1 điểm
+            const monDuoi1 = [toan, van, ngoaiNgu].filter(diem => diem < 1).length;
+            if (monDuoi1 > 1) {
+                ketQua.lyDo.push(`Có ${monDuoi1} môn dưới 1 điểm (tối đa 1 môn)`);
+            }
+
+            // Kiểm tra đạt yêu cầu
+            if (tongDiem >= 15 && toan > 0 && van > 0 && ngoaiNgu > 0 && monDuoi1 <= 1) {
+                ketQua.pass = true;
+            }
+
+            return ketQua;
+        }
+
+        function tinhDiemToHop() {
+            const results = {};
+            
+            for (let [comboName, subjects] of Object.entries(combos)) {
+                const scores = subjects.map(s => getScore(s));
+                
+                // Chỉ tính nếu có đủ điểm cả 3 môn
+                if (scores.every(s => s !== null)) {
+                    const total = scores.reduce((a, b) => a + b, 0);
+                    results[comboName] = {
+                        total: total.toFixed(2),
+                        subjects: subjects.map(s => ({
+                            name: subjectNames[s],
+                            score: getScore(s)
+                        }))
+                    };
+                }
+            }
+            
+            return results;
+        }
+
+        function hienThiKetQua(totNghiep, toHop) {
+            const resultSection = document.getElementById('resultSection');
+            const graduationStatus = document.getElementById('graduationStatus');
+            const comboResults = document.getElementById('comboResults');
+            const detailResults = document.getElementById('detailResults');
+
+            // Hiển thị kết quả tốt nghiệp
+            if (totNghiep.pass) {
+                graduationStatus.className = 'graduation-status status-pass';
+                graduationStatus.innerHTML = 'ĐẠT TỐT NGHIỆP THPT';
+            } else {
+                graduationStatus.className = 'graduation-status status-fail';
+                graduationStatus.innerHTML = 'CHƯA ĐẠT TỐT NGHIỆP THPT';
+            }
+
+            // Hiển thị chi tiết
+            detailResults.innerHTML = `
+                <div class="result-item">
+                    <span>Tổng điểm 3 môn bắt buộc:</span>
+                    <span>${totNghiep.tongDiem.toFixed(2)}</span>
+                </div>
+                <div class="result-item">
+                    <span>Điểm trung bình:</span>
+                    <span>${totNghiep.diemTrungBinh}</span>
+                </div>
+                <div class="result-item">
+                    <span>Trạng thái:</span>
+                    <span style="color: ${totNghiep.pass ? '#38ef7d' : '#eb3349'}">
+                        ${totNghiep.pass ? 'ĐẠT ✓' : 'KHÔNG ĐẠT ✗'}
+                    </span>
+                </div>
+                ${!totNghiep.pass ? `
+                    <div class="result-item" style="background: #fff3cd; flex-direction: column; align-items: flex-start;">
+                        <span style="color: #856404; margin-bottom: 10px;">Lý do không đạt:</span>
+                        <ul style="margin-left: 20px; color: #856404;">
+                            ${totNghiep.lyDo.map(ly => `<li>${ly}</li>`).join('')}
+                        </ul>
+                    </div>
+                ` : ''}
+            `;
+
+            // Hiển thị điểm các tổ hợp
+            if (Object.keys(toHop).length > 0) {
+                comboResults.innerHTML = Object.entries(toHop)
+                    .sort((a, b) => parseFloat(b[1].total) - parseFloat(a[1].total))
+                    .map(([name, data]) => `
+                        <div class="combo-card">
+                            <h4>${name}</h4>
+                            <div class="score">${data.total}</div>
+                            <small style="color: #666;">
+                                ${data.subjects.map(s => `${s.name}: ${s.score}`).join(' + ')}
+                            </small>
+                        </div>
+                    `).join('');
+            } else {
+                comboResults.innerHTML = `
+                    <div style="grid-column: 1/-1; text-align: center; color: #666; padding: 20px;">
+                        Chưa có tổ hợp môn nào (cần nhập đủ điểm cho từng tổ hợp)
+                    </div>
+                `;
+            }
+
+            // Hiển thị phần kết quả
+            resultSection.style.display = 'block';
+            resultSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function reset() {
+            // Reset tất cả input
+            const inputs = document.querySelectorAll('input');
+            inputs.forEach(input => input.value = '');
+
+            // Ẩn kết quả
+            document.getElementById('resultSection').style.display = 'none';
+
+            // Scroll về đầu trang
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Validate input khi nhập
+        document.querySelectorAll('input[type="number"]').forEach(input => {
+            input.addEventListener('input', function() {
+                let value = parseFloat(this.value);
+                if (value > 10) this.value = 10;
+                if (value < 0) this.value = 0;
+            });
+        });
+    </script>
+</body>
+</html>
